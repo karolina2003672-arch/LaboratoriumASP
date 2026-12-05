@@ -2,7 +2,23 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+div class="p-4 mb-4 bg-light rounded">
+<h1>BookStore</h1>
+<p class="lead">Aplikacja ćwiczeniowa: ASP.NET Core MVC. Stan po laboratoriach 1–3 – dane w pamięci, w Lab 4 przejdziemy na bazę danych.</p>
+<a class="btn btn-primary" asp-controller="Book" asp-action="Index">Przeglądaj książki</a>
+<a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Routes">Tabela tras</a>
 </div>
+
+<h4>Adresy do wypróbowania</h4>
+<ul>
+    <li><a href="/Book/Hello">/Book/Hello</a> – tekst (Lab 1)</li>
+    <li><a href="/Book/Echo?name=Ala&amp;count=2">/Book/Echo?name=Ala&amp;count=2</a> – [FromQuery]</li>
+    <li><a href="/Book/Square/7">/Book/Square/7</a> – zmienna ścieżki</li>
+    <li><a href="/Book/Inspect">/Book/Inspect</a> – obiekt Request</li>
+    <li><a href="/books/year/1961">/books/year/1961</a> – ograniczenie int (Lab 3)</li>
+    <li><a href="/books/year/abc">/books/year/abc</a> – nie pasuje do trasy → 404</li>
+    <li><a href="/books/isbn/9788308065341">/books/isbn/9788308065341</a> – ograniczenie regex (Lab 3)</li>
+    <li><a href="/docs/a/b/c">/docs/a/b/c</a> – {*catchall}</li>
+    <li><a href="/Book/Boom">/Book/Boom</a> – filtr wyjątków → 500</li>
+    <li><a href="/Book/Status?code=418">/Book/Status?code=418</a> – własna strona statusu</li>
+</ul>

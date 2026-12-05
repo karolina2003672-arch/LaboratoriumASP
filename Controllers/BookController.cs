@@ -11,6 +11,11 @@ public class BookController : Controller
     {
         return View(model:BookStoreMemory.Books);
     }
+    public IActionResult Details(int id)
+    {
+        var book = BookStoreMemory.Books.FirstOrDefault(b => b.Id == id);
+        return book is null ? NotFound() : View(book);
+    }
 [HttpGet]
     public IActionResult Create()
     {
@@ -56,6 +61,7 @@ public class BookController : Controller
         {
             return NotFound();
         }
+        
         /* znajdź książkę, przekieruj na Details lub NotFound() */
     }
 }

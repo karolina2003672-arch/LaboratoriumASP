@@ -32,11 +32,15 @@ public class HomeController : Controller
                     r.ActionConstraints?.OfType<HttpMethodActionConstraint>().SelectMany(c => c.HttpMethods ?? ["*"]) ??
                     Array.Empty<string>()
                 ),
-                Area = r.RouteValues.TryGetValue("area", out var area) ? area ?? null
+                Area = r.RouteValues.TryGetValue("area", out var area) ? area ?? null;
             };
         });
         return View(routes);
     }
+    private static string BuildConventional(ControllerActionDescriptor a) =>
+        a.RouteValues.TryGetValue("area", out var area) && !string.IsNullOrEmpty(area)
+            ? $"{area}/{a.ControllerName}/{a.ActionName}"
+            : $"{a.ControllerName}/{a.ActionName}";
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

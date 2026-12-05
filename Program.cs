@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LabApp;
 
 public class Program
@@ -10,7 +12,11 @@ public class Program
         builder.Services.AddControllersWithViews();
 
         var app = builder.Build();
-
+        
+        
+        //lab 4;
+        builder.Services.AddDbContext<AppDbontext>(o => o.Filters.Add<Global.ExcepionFilther>()
+        );
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
@@ -38,6 +44,9 @@ public class Program
         app.MapControllerRoute("docs", "docs/{*path}",
             new { controller = "Home", action = "Docs" });                      // catch-all
         app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");   // segmenty opcjonalne
+        
+        app.MapControllers();                                               // routing atrybutowy ([HttpGet("...")])
 
+        app.Run();
     }
 }
