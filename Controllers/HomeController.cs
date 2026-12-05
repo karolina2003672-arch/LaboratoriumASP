@@ -25,14 +25,16 @@ public class HomeController : Controller
         {
             return new RouteInfo()
             {
-                Pattern = "/"(r.AttributeRouteInfo?.Template ?? "Konwencjonalna"),
+                Pattern = r.AttributeRouteInfo?.Template is { } template
+                    ? $"/{template}"
+                    : BuildConventional(r),
                 Action = r.ActionName,
                 Controller = r.ControllerName,
                 Methods = string.Join(",",
                     r.ActionConstraints?.OfType<HttpMethodActionConstraint>().SelectMany(c => c.HttpMethods ?? ["*"]) ??
                     Array.Empty<string>()
                 ),
-                Area = r.RouteValues.TryGetValue("area", out var area) ? area ?? null;
+                Area = r.RouteValues.TryGetValue("area", out var area) ? area ?? null: null,
             };
         });
         return View(routes);

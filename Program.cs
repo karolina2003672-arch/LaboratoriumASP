@@ -1,4 +1,7 @@
 using System.Globalization;
+using LabApp.Models;
+using LabApp.Models.Ef;
+using Microsoft.EntityFrameworkCore;
 
 namespace LabApp;
 
@@ -10,16 +13,10 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+        builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Services.AddScoped<iBookservice, BookService>();     // jedna instancja na żądanie
 
         var app = builder.Build();
-        
-        
-        //lab 4;
-        builder.Services.AddDbContext<AppDbontext>(o => o.Filters.Add<Global.ExcepionFilther>()
-        );
-        builder.Services.AddScoped<IBookService, BookService>();     // jedna instancja na żądanie
-
-        builder.Services.AddScoped<IBookService, BookService>();     // jedna instancja na żądanie
         
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())

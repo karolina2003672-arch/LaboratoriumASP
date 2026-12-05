@@ -5,7 +5,7 @@ namespace LabApp.Models;
 
 public interface iBookservice
 {
-    IEnumerable<Book> findAll();
+    OutClassName findAll();
     Book? findById(int Id);
     void add(Book book);
     void update(Book book);

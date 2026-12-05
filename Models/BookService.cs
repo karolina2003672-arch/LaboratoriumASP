@@ -20,5 +20,30 @@ public class BookService : iBookservice
                 .ToListAsync();
             return new PagedResult<Book>(items, page, pageSize, total);
         }
+
+        public OutClassName findAll()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Book? findById(int Id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void add(Book book)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void update(Book book)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void delete(int Id)
+        {
+            throw new NotImplementedException();
+        }
     }
 

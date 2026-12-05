@@ -43,26 +43,28 @@ public class BookController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    public async Task<IActionResult> ByYear(int year)
+    public IActionResult ByYear(int year)
     {
-        var books = await BookStoreMemory.Books.Where(b => b.PublicationDate == year).ToListAsync();
+        var books = BookStoreMemory.Books
+            .Where(b => b.PublicationDate.HasValue && b.PublicationDate.Value.Year == year)
+            .ToList();
        /* filtruj listę po roku, zwróć widok Index */
         return View("index", books);
 
     }
 
-    public async Task<IActionResult> ByIsbn(string isbn)
+    public IActionResult ByIsbn(string isbn)
     {
         if(string.IsNullOrWhiteSpace(isbn)){
             return NotFound();
         }
 
-        var book = await BookStoreMemory.Books.FirstOrDefault(b => b.Isbn == isbn);
+        var book = BookStoreMemory.Books.FirstOrDefault(b => b.Isbn == isbn);
         if (book == null)
         {
             return NotFound();
         }
-        
-        /* znajdź książkę, przekieruj na Details lub NotFound() */
+
+        return RedirectToAction(nameof(Details), new { id = book.Id });
     }
 }
