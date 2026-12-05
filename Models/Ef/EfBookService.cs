@@ -1,5 +1,3 @@
-using LabApp.Models;
-
 namespace LabApp.Models.Ef;
 
 public class OutClassName(IEnumerable<Book> all)

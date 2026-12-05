@@ -1,7 +1,16 @@
+@using LabApp.Models.Ef
+
 @model Book
 <tr>
     <td>@Model.Title</td>
     <td>@Model.Author</td>
     <td>@Model.PublicationDate?.Year</td>
     <td>@Model.Price.ToString("C")</td>
+    <td class="text-nowrap">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">Edytuj</a>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
+              onsubmit="return confirm('Czy na pewno chcesz usunąć tę książkę?');">
+            <button type="submit" class="btn btn-sm btn-danger">Usuń</button>
+        </form>
+    </td>
 </tr>

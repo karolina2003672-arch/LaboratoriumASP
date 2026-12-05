@@ -20,12 +20,14 @@
         <th>
             Cena
         </th>
+        <th>Akcje</th>
     </tr>
     </thead>
     <tbody>
     @foreach (var b in Model)
     {
         <partial name="_BookRow" model="b" />
+        
     }
     </tbody>
 </table>

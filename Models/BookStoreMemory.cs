@@ -2,7 +2,7 @@ using LabAsp.Controllers;
 
 namespace LabApp.Models;
 
-public class BookStoreMemory
+public static class BookStoreMemory
 {
     public static readonly List<Book> Books = new()
     {
