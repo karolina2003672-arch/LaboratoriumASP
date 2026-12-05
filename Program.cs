@@ -17,6 +17,10 @@ public class Program
         //lab 4;
         builder.Services.AddDbContext<AppDbontext>(o => o.Filters.Add<Global.ExcepionFilther>()
         );
+        builder.Services.AddScoped<IBookService, BookService>();     // jedna instancja na żądanie
+
+        builder.Services.AddScoped<IBookService, BookService>();     // jedna instancja na żądanie
+        
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {

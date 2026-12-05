@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace LabApp.Controllers;
 
 public class BookController : Controller
-{
+{  private readonly iBookservice _books;
+    public BookController(iBookservice books) => _books = books;
     // GET
 
     public IActionResult Index()
